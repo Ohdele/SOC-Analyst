@@ -14,6 +14,7 @@
 | I-10 | SIEM investigation of suspicious activity | 🟠 High| True Positive | Tier 2 SOC Analyst |
 | I-12 | Firewall and network security monitoring | 🟡 Medium | Benign / No Intrusion | Tier 2 SOC Analyst |
 | I-13 | Web proxy monitoring and investigation | 🟢 Low / Informational | Benign / Policy Block | Tier 2 SOC Analyst |
+| I-17 | AI security monitoring and investigation | 🟡 Medium | True Positive (Simulated) | Tier 2 SOC Analyst |
 
 ## Investigation Details
 
@@ -121,6 +122,8 @@
 | **Outcome** | Verified firewall logging, detection/blocking and event ingestion |
 | **MITRE ATT&CK Mapping** | `T1046` – Network Service Discovery |
 
+**Source Project:** [Firewall Monitoring Analysis](https://github.com/Ohdele/firewall-monitoring-analysis)
+
 ### I-13 · Web Proxy Monitoring and Investigation
 
 | | |
@@ -133,3 +136,15 @@
 | **Response** | Documented the denied request and verified proxy access controls and centralized logging. |
 | **Outcome** | Confirmed proxy log ingestion and search-time field extraction in Splunk. |
 | **MITRE ATT&CK Mapping** | Not assigned; no malicious activity established. |
+
+### I-17 · AI Security Monitoring & Investigation
+
+| **Asset** | Ubuntu Server, Gemini application and Splunk-SRV |
+|---|---|
+| **Detection** | Prompt injection, unauthorized access, policy violations and unusual tool activity |
+| **Telemetry** | AI application audit logs forwarded to Splunk via rsyslog |
+| **Investigation** | Reviewed detected events, access attempts, prompt decisions and tool execution sequences. |
+| **Findings** | Confirmed blocked prompts, denied unauthorized access, flagged prompts that were processed, and test-generated anomalous tool results. |
+| **Response** | Updated password-pattern policy from flagged to blocked; verified enforcement locally and in Splunk. |
+| **Outcome** | Verified AI security policy enforcement, audit logging, telemetry forwarding and manual Splunk detection. |
+| **MITRE ATLAS Mapping** | AML.T0051, AML.T0053, AML.T0054, AML.T0085 and AML.T0086. |

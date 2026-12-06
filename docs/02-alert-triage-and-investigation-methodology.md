@@ -1,13 +1,13 @@
 # 02 · Alert Triage & Investigation Methodology
 
-This methodology defines a consistent process for reviewing security alerts, investigating suspicious activity, determining appropriate response actions and documenting verified outcomes across the SOC environment.
+This methodology defines a consistent process for reviewing security alerts, investigating suspicious activity, determining appropriate response actions, and documenting verified outcomes across the SOC environment, guided by **MITRE ATT&CK** and **MITRE ATLAS**.
 
 ## Process
 
-1. **Review Alerts:** Examine incoming SIEM alerts and identify activity requiring investigation.
+1. **Review & Own Alerts:** Review incoming SIEM/EDR alerts, acknowledge notifications received via email or Slack, and take ownership.
 2. **Validate Detections:** Determine whether reported activity is suspicious, malicious or benign.
-3. **Establish Scope:** Identify affected systems, accounts, network activity and relevant indicators.
-4. **Collect & Correlate Evidence:** Examine available telemetry and supporting evidence to reconstruct events and establish what happened.
+3. **Establish Scope:** Identify affected systems, accounts, AI agent activity, network activity and relevant indicators.
+4. **Collect & Correlate Evidence:** Examine available telemetry, AI application audit logs, and supporting evidence to reconstruct events and establish what happened.
 5. **Assess & Respond:** Evaluate severity and impact, then select appropriate actions such as monitoring, containment, remediation, recovery or escalation.
 6. **Verify & Document:** Confirm response outcomes and classify findings as true positive, false positive or inconclusive; escalate where further investigation is required. Record evidence and decisions in the Investigation Register.
 
@@ -25,15 +25,15 @@ This methodology defines a consistent process for reviewing security alerts, inv
 
 | Evidence Source | Investigation Purpose |
 |---|---|
-| Windows Security Events | Authentication, account and access activity |
-| Sysmon and Linux Authentication Logs | Process execution, system activity and authentication |
-| SIEM and EDR Telemetry | Alert review, endpoint investigation and event correlation |
+| Windows Security Events and Linux Authentication Logs | User authentication, account activity and access attempts |
+| Sysmon and EDR Telemetry | Process execution, endpoint activity and detection evidence |
 | Firewall and IDS Logs | Network traffic, filtering decisions and intrusion detections |
 | Web Proxy Logs | HTTP/HTTPS requests, access decisions and User-Agent activity |
 | Wireshark / PCAP | Packet-level analysis, protocols and suspicious communications |
-| Threat Intelligence | Enrichment and assessment of indicators |
-| SOAR and Automation Records | Workflow execution, alert enrichment and response activity |
-| Response Verification | Endpoint isolation status and network connectivity tests |
+| Threat Intelligence | Indicator enrichment and threat assessment |
+| SOAR and Automation Records | Alert enrichment, workflow execution and response actions |
+| Response Verification | Endpoint isolation and network connectivity checks |
+| AI Application Audit Logs | Prompt-policy decisions, tool activity and agent behaviour |
 
 ## Limitations
 

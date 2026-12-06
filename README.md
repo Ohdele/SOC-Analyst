@@ -1,27 +1,27 @@
-# SOC Analyst Operation: Triton Health Services
+# 🛡️ SOC Analyst Operations: Triton Health Services
 
-> **Portfolio project.** Triton Health Services is a fictional healthcare organization created for this SOC simulation. All systems, users, security events and findings are illustrative and based on controlled lab activities.
+> **Portfolio project.** Triton Health Services is a fictional organization created for this project. All systems, users, security events and findings are illustrative.
 
 ## Overview
 
-An end-to-end Security Operations Center (SOC) operation for **Triton Health Services**, a fictional healthcare organization operating an on-premises Windows and Linux environment with Active Directory, endpoints, servers and centralized security monitoring.
+An end-to-end Security Operations Center (SOC) implementation for **Triton Health Services**, a Swiss healthcare SaaS company of 80 employees whose patient scheduling platform stores sensitive patient health data.
 
-This project demonstrates security monitoring, alert triage, endpoint and network investigation, event correlation, threat intelligence enrichment, detection engineering, and incident response, including analyst-approved containment actions, endpoint isolation and recovery.
+Under the Swiss Federal Act on Data Protection (FADP), organizations processing sensitive patient health data must maintain appropriate technical measures to safeguard confidentiality and integrity. This project delivers those operational controls end to end: it centralizes telemetry, investigates alerts across endpoints, networks, and AI usage, detects active intrusions, and executes analyst-approved containment and recovery.
 
-**Why I built this:** SOC Analyst job descriptions repeatedly require practical experience in security monitoring, alert triage, investigation, threat detection and incident response. I wanted to demonstrate these capabilities through hands-on implementation, not just describe them. See [how this project maps to real job requirements](docs/06-soc-job-requirements-map.md).
+**Why I built this:** SOC monitoring, alert triage, threat investigation and incident response appear repeatedly in SOC Analyst job descriptions I reviewed; I wanted to demonstrate these capabilities through hands-on implementation, not just describe them. See [how this project maps to real job requirements](docs/06-soc-job-requirements-map.md).
 
 ## Key Findings
 
 | Severity | Count | Headline |
 |---|---:|---|
 | 🔴 Critical | 1 | Mythic command-and-control activity and confirmed credential exfiltration from DC1 |
-| 🟠 High | 6 | RDP brute-force, logon anomalies, network flow analysis, SIEM investigations, AD authentication weaknesses including `Kerberoasting` and `LaZagne` credential-access activity |
-| 🟡 Medium | 4 | Unauthorized file modifications, suspicious account activity, denied proxy request (`TCP_DENIED/403`) and blocked NetBIOS broadcast traffic (UDP/138) |
+| 🟠 High | 6 | Suspicious RDP connections, failed logon bursts, HTTP C2 beaconing, post-exploitation discovery, Kerberoasting exposure, LaZagne credential harvesting |
+| 🟡 Medium | 5 | Unauthorized file modifications, suspicious account activity, denied proxy request and blocked NetBIOS broadcast traffic, and AI security policy violations |
 | 🟢 Low | Not established | No low-severity findings formally documented |
 
-**Top priority:** Investigate and contain confirmed malicious activity, prioritizing command-and-control behaviour and repeated authentication attacks.
+**Top priority:** Contain active Mythic C2 and credential/file exfiltration on DC1 immediately, then harden privileged authentication and endpoint detection.
 
-**## Architecture**
+## Architecture
 
 ```mermaid
 flowchart TD
@@ -29,6 +29,8 @@ flowchart TD
     C[Linux Servers] --> B
     D[Active Directory] --> B
     E[pfSense Firewall] --> B
+    Q[Squid Proxy] --> B
+    R[AI Security Monitoring] --> B
     B --> F[SIEM Platforms]
     B --> G[EDR Platform]
     F --> H[Alert Detection]

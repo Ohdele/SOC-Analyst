@@ -10,18 +10,18 @@ This project simulates a Security Operations Center (SOC) for Triton Health Serv
 
 ## What Could Go Wrong
 
-1. **Unauthorised access:** Compromised credentials or inadequate firewall controls could allow attackers to access organisational systems and networks.
-2. **Malicious endpoint activity:** Malware or command-and-control activity could compromise workstations and servers.
-3. **Undetected security threats:** Insufficient telemetry collection and event correlation could allow malicious activity to remain unnoticed.
+1. **Unauthorised access:** Compromised credentials or inadequate access controls could expose organisational systems and sensitive information.
+2. **Malicious endpoint and network activity:** Malware, command-and-control communications or suspicious internal traffic could compromise systems.
+3. **Undetected security threats:** Insufficient telemetry, event correlation and AI application monitoring could allow malicious activity or unauthorised tool usage to go unnoticed.
 4. **Delayed incident response:** Poor alert triage and delayed containment could increase attacker dwell time and operational impact.
 
 ## What We Implemented
 
 | Area | Implementation |
 |---|---|
-| **Detection and triage** | Authentication, brute-force, malware and suspicious activity detection and investigation |
-| **Threat investigation** | Event correlation, endpoint, packet, firewall and web proxy investigation across Splunk, pfSense, Suricata, Squid and Wireshark. |
-| **Incident response & automation** | Alert notifications, analyst-approved endpoint isolation, containment verification and recovery checks using LimaCharlie, Slack and email. |
+| **Detection and triage** | Authentication, brute-force, malware, suspicious activity and AI application policy monitoring |
+| **Threat investigation** | Event correlation and investigation using endpoint, authentication, network packet, firewall, web proxy and AI application audit data |
+| **Incident response & automation** | Alert notifications, analyst-approved endpoint isolation, containment verification, AI policy remediation and endpoint recovery checks |
 
 
 ## What We Need From You

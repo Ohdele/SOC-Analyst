@@ -8,46 +8,35 @@
 |---|---|
 | **Company** | Triton Health Services |
 | **Industry** | Healthcare |
-| **Size** | Approximately 500 employees (simulated assumption) |
-| **Environment** | On-premises Windows enterprise with Active Directory, Windows endpoints, Linux servers and network infrastructure |
+| **Size** | ~ 80 employees, remote-first, HQ in Zurich. |
+| **Environment** | Active Directory, Windows/Linux endpoints, network infrastructure, web proxy, and AI-enabled applications |
 | **Data held** | Electronic patient health records, patient identification and contact details, employee information, appointment and billing records, internal business documents and security logs |
-| **Security operations** | Small SOC responsible for security monitoring, alert triage, investigation and incident response |
-| **Infrastructure** | Centralised security monitoring using Splunk SIEM, LimaCharlie EDR and integrated SOAR automation |
+| **Security operations** | continuous monitoring, alert triage, incident response, threat intelligence, integration of technologies, compliance and audit readiness |
 
-## Why This Project Matters
+## Why This Assessment Matters
 
-- **Patient data protection:** Healthcare organisations handle sensitive information that requires appropriate security monitoring and protection.
-- **Threat detection:** Suspicious authentication activity, malware and unauthorised access can affect systems and patient information.
-- **Incident response:** Timely investigation, containment and remediation help reduce the impact of security incidents.
-- **Operational visibility:** Centralised telemetry and investigation records provide visibility into security events across the environment.
+- **Patient safety and clinical continuity:** Cyber incidents affecting healthcare systems can disrupt clinical services and compromise patient care.
+- **Continuous improvement:** SOC operations require ongoing evaluation of detection effectiveness and response performance to identify gaps and improve security outcomes.
+- **Specialist security expertise:** Healthcare organisations face complex cyber threats that require skilled investigation, threat analysis, and incident handling.
 
 ## Scope
 
 **In scope**
-
-- Windows servers and workstations
-- Active Directory and authentication activity
-- Linux servers and endpoints
-- Security telemetry from Sysmon, Windows Security Events and Linux authentication logs
-- SIEM monitoring, alert detection and investigation
-- Threat intelligence enrichment and SOC automation
-- Incident containment, remediation and recovery workflows
-- Firewall monitoring and network traffic analysis
-- Web proxy monitoring and HTTP/HTTPS request investigation
+- Windows/Linux systems, endpoints, Active Directory, and authentication activity.
+- Telemetry from endpoints, firewalls, web proxies, network flow and packet capture.
+- SIEM monitoring, threat detection, investigation, and threat intelligence enrichment.
+- EDR–SOAR integration, incident response, and remediation.
+- AI-enabled applications, agent workflows, and policy enforcement controls.
 
 **Out of scope**
-
 - Production healthcare systems and live patient records
-- Physical security of healthcare facilities
-- Real-world patient care operations
-- External systems not represented in the simulated lab environment
+- Physical security and real-world patient care operations
+- External systems outside the simulated lab environment
 
 ## Assumptions
 
-- The environment represents an on-premises healthcare enterprise.
-- Security investigations use controlled lab activity and test data.
-- Findings and response actions are based on available lab telemetry and verified implementation evidence.
-- No real patient information or production systems are involved.
+- Assessment based on simulated SOC operations and controlled lab activity.
+- Point-in-time documentation based on implemented and verified capabilities.
 
 ## Stakeholders
 
