@@ -62,13 +62,14 @@
 | | |
 |---|---|
 | **Asset** | DC1 |
-| **Detection** | LaZagne credential-access activity |
+| **Detection** | Credential-access activity |
 | **Telemetry** | Endpoint process and detection events |
 | **Investigation** | Validated the detection using process path, command-line and file-hash evidence. |
-| **Findings** | Confirmed credential-access execution on DC1. |
+| **Findings** | Confirmed LaZagne execution on DC1. |
 | **Response** | Forwarded alerts through Slack and email, obtained analyst approval and automated endpoint isolation following approval from LimaCharlie. |
-| **Outcome** | Verified `isolation`, completed `post-incident` endpoint checks, confirmed `remediation` readiness, obtained authorization and `restored network access`; credential rotation and monitoring validation remain recommended follow-up actions. |
+| **Outcome** | Confirmed successful isolation (HTTP 200), verified `Isolation status: true`, validated network containment, and confirmed network connectivity restoration after rejoining DC1. |
 | **MITRE ATT&CK Mapping** | T1003 – OS Credential Dumping. |
+| **Source Project** | [EDR-SOAR Integration](https://github.com/Ohdele/EDR-SOAR-Integration) |
 
 ### I-09 · Network Flow and Packet Analysis
 
@@ -82,6 +83,7 @@
 | **Response** | Recommended endpoint and authentication-log correlation and investigation of suspicious internal communications. |
 | **Outcome** | Confirmed suspicious `RDP` and `HTTP` C2 network activity; successful RDP authentication and endpoint execution required separate SIEM validation. |
 | **MITRE ATT&CK Mapping** | T1071.001 – Web Protocols; T1021.001 – Remote Desktop Protocol. |
+| **Source Project** | [Network Flow Analysis](https://github.com/Ohdele/Network-Flow-Analysis) |
 
 ### I-10 · SIEM Investigation
 
@@ -95,6 +97,7 @@
 | **Response** | Documented investigation evidence; no containment action confirmed. |
 | **Outcome** | Confirmed successful Administrator access, Apollo execution, C2 activity and simulated file exfiltration; no suspicious persistence or lateral movement confirmed. |
 | **MITRE ATT&CK Mapping** | T1110.001 – Password Guessing; T1078 – Valid Accounts; T1059.001 – PowerShell; T1071.001 – Web Protocols; T1041 – Exfiltration Over C2 Channel. |
+| **Source Project** | [SIEM Investigation](https://github.com/Ohdele/SIEM-Investigation) |
 
 ### I-11 · Authentication Investigation
 
@@ -108,6 +111,7 @@
 | **Response** | Reset the exposed user password, cleared the AD description and documented service-account security and least-privilege improvements. |
 | **Outcome** | Verified removal of the exposed credential and demonstrated the security impact of domain credential weaknesses. |
 | **MITRE ATT&CK Mapping** | `T1078.002` – Domain Accounts; `T1110.002` – Password Cracking; `T1552` – Unsecured Credentials; `T1558.003` – Kerberoasting; `T1021.002` – SMB/Windows Admin Shares. |
+| **Source Project** | [Active Directory Homelab](https://github.com/Ohdele/Active-Directory-Homelab) |
 
 ### I-12 · Firewall and Network Security Monitoring
 
@@ -121,8 +125,8 @@
 | **Response** | Applied filtering, threat blocking and centralized security logging. |
 | **Outcome** | Verified firewall logging, detection/blocking and event ingestion |
 | **MITRE ATT&CK Mapping** | `T1046` – Network Service Discovery |
+| **Source Project** | [Firewall Monitoring Analysis](https://github.com/Ohdele/firewall-monitoring-analysis) |
 
-**Source Project:** [Firewall Monitoring Analysis](https://github.com/Ohdele/firewall-monitoring-analysis)
 
 ### I-13 · Web Proxy Monitoring and Investigation
 
@@ -136,6 +140,7 @@
 | **Response** | Documented the denied request and verified proxy access controls and centralized logging. |
 | **Outcome** | Confirmed proxy log ingestion and search-time field extraction in Splunk. |
 | **MITRE ATT&CK Mapping** | Not assigned; no malicious activity established. |
+| **Source Project** | [Proxy Monitoring Investigation](https://github.com/Ohdele/Proxy-Monitoring-Investigation) |
 
 ### I-17 · AI Security Monitoring & Investigation
 
@@ -147,4 +152,5 @@
 | **Findings** | Confirmed blocked prompts, denied unauthorized access, flagged prompts that were processed, and test-generated anomalous tool results. |
 | **Response** | Updated password-pattern policy from flagged to blocked; verified enforcement locally and in Splunk. |
 | **Outcome** | Verified AI security policy enforcement, audit logging, telemetry forwarding and manual Splunk detection. |
-| **MITRE ATLAS Mapping** | AML.T0051, AML.T0053, AML.T0054, AML.T0085 and AML.T0086. |
+| **MITRE ATLAS Mapping** | AML.T0051, AML.T0053 |
+| **Source Project** | [AI Security Monitoring & Investigation](https://github.com/Ohdele/AI-Security-Monitoring-Investigation) |

@@ -2,6 +2,7 @@
 
 > **Portfolio project.** Triton Health Services is a fictional organization created for this project. All systems, users, security events and findings are illustrative.
 
+
 ## Overview
 
 An end-to-end Security Operations Center (SOC) implementation for **Triton Health Services**, a Swiss healthcare SaaS company of 80 employees whose patient scheduling platform stores sensitive patient health data.
@@ -9,6 +10,7 @@ An end-to-end Security Operations Center (SOC) implementation for **Triton Healt
 Under the Swiss Federal Act on Data Protection (FADP), organizations processing sensitive patient health data must maintain appropriate technical measures to safeguard confidentiality and integrity. This project delivers those operational controls end to end: it centralizes telemetry, investigates alerts across endpoints, networks, and AI usage, detects active intrusions, and executes analyst-approved containment and recovery.
 
 **Why I built this:** SOC monitoring, alert triage, threat investigation and incident response appear repeatedly in SOC Analyst job descriptions I reviewed; I wanted to demonstrate these capabilities through hands-on implementation, not just describe them. See [how this project maps to real job requirements](docs/06-soc-job-requirements-map.md).
+
 
 ## Key Findings
 
@@ -20,6 +22,7 @@ Under the Swiss Federal Act on Data Protection (FADP), organizations processing 
 | 🟢 Low | Not established | No low-severity findings formally documented |
 
 **Top priority:** Contain active Mythic C2 and credential/file exfiltration on DC1 immediately, then harden privileged authentication and endpoint detection.
+
 
 ## Architecture
 
@@ -46,6 +49,7 @@ flowchart TD
     M --> P
 ```
 
+
 ## Project Structure
 
 | File | What it shows |
@@ -58,34 +62,27 @@ flowchart TD
 | [06 SOC Job Requirements Map](docs/06-soc-job-requirements-map.md) | How project evidence maps to real SOC Analyst job requirements |
 | [Investigation Register](investigations/investigation-register.md) | Documented investigations, findings, evidence and response actions |
 
-## Frameworks and Methodologies
 
-- **MITRE ATT&CK:** Mapping observed adversary behaviour to tactics and techniques.
-- **Incident Response:** Investigation, containment, remediation and recovery activities.
-- **Security Monitoring:** Centralized collection and analysis of Windows and Linux security telemetry.
-- **Endpoint Detection and Response:** Monitoring endpoint activity, detecting credential-access behaviour and validating containment actions.
-- **Threat Intelligence:** Enrichment and assessment of indicators of compromise.
-- **Detection Engineering:** Developing, testing and refining detection rules.
-- **Security Orchestration and Automation:** Coordinating alert notifications, analyst approval and automated endpoint isolation.
-- **Network Security Monitoring:** Firewall traffic filtering, packet analysis and proxy log investigation of web requests, client activity and HTTP activity.
+## Frameworks Used
+
+- **MITRE ATT&CK**: adversary tactics and techniques mapping
+- **MITRE ATLAS**: AI threat and agent behaviour mapping
+
 
 ## What I Learned
 
-- **SIEM investigation requires effective event correlation.** Centralising and correlating security telemetry helps identify suspicious patterns and establish incident timelines.
-- **EDR investigation requires endpoint-level analysis.** Endpoint telemetry helps identify malicious processes, suspicious behaviour and support containment.
-- **Network and packet analysis reveal communication patterns.** Network flows and packet captures help identify suspicious connections and investigate traffic.
-- **Firewall and proxy monitoring provide layered network visibility.** Firewall rules enforce traffic controls, while proxy logs provide visibility into web requests and destinations.
-- **Authentication and host data provide investigative context.** Logon events, privilege assignments and system activity help establish how suspicious activity affects an environment.
-- **Documentation supports operational decisions.** Recording investigation findings, evidence and response actions makes incidents easier to review and communicate.
+- **Alert volume means nothing without correlation.** Collecting logs from multiple sources only pays off when you connect events across host, network, and proxy telemetry into a clear timeline.
+- **Environment context determines real risk.** The same event means different things depending on the asset—activity on `DC1` or an unauthorized AI tool call carries far higher impact than routine broadcast noise.
+- **Analysts don't need every raw log—they need the decision.** Writing the investigation register taught me to strip out noise and focus on what happened, what evidence proves it, and what response action stopped it.
+
 
 ## What I'd Improve
 
-- Expand detection coverage for additional attack techniques and suspicious behaviours.
-- Integrate additional telemetry sources and improve event correlation.
-- Develop further automated response workflows with appropriate analyst approval.
-- Improve investigation documentation and evidence-handling procedures.
-- Expand monitoring health checks, reporting and shift-handover documentation.
+- Expand detection coverage for additional attack techniques and validate new rules through controlled testing.
+- Improve event correlation across SIEM, EDR, firewall, proxy, authentication and AI application telemetry.
+- Implement real RBAC and sensitive-data access controls in the AI monitoring lab.
+- Standardize PCAP, audit-log and shift-handover evidence packages to make investigations reproducible.
 
 ## Tools
 
-Splunk · EDR · SOAR · Sysmon · pfSense · Suricata · Active Directory · PowerShell · MITRE ATT&CK · Wireshark · SPL · Linux · Python · Squid Proxy
+Splunk · EDR · SOAR · Sysmon · pfSense · Suricata · Active Directory · PowerShell · MITRE ATT&CK · Wireshark · SPL · Linux · Python · Squid Proxy · MITRE ATLAS
